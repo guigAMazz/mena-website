@@ -1,0 +1,730 @@
+/* Mena Assistant — página de download
+   Paleta original preservada: #080615, #252044, #252A5B e antiquewhite.
+   Fontes originais preservadas: Inter e Google Sans. */
+
+:root {
+    color-scheme: dark;
+    --background: #080615;
+    --background-soft: #15122b;
+    --purple: #252044;
+    --blue: #252A5B;
+    --blue-hover: #343b7a;
+    --text: antiquewhite;
+    --muted: #aaa6bd;
+    --border: rgba(214, 210, 239, 0.13);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 78% 43%, rgba(55, 54, 119, 0.27), transparent 34rem),
+        radial-gradient(ellipse at 10% 5%, rgba(37, 32, 68, 0.55), transparent 32rem),
+        linear-gradient(145deg, var(--background), #17132f 58%, #252044);
+    font-family: "Inter", sans-serif;
+}
+
+a {
+    color: inherit;
+}
+
+.page-shell {
+    width: min(1160px, calc(100% - 64px));
+    min-height: 100vh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: -0.4px;
+}
+
+.brand strong {
+    font-weight: 700;
+}
+
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(231, 228, 255, 0.3);
+    border-radius: 10px;
+    background: linear-gradient(145deg, #34376f, #252044);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.github-top {
+    color: var(--muted);
+    font-family: "Google Sans", sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.github-top span,
+.github-note a span {
+    margin-left: 4px;
+}
+
+.github-top:hover,
+.github-note a:hover {
+    color: white;
+}
+
+.icon {
+    width: 5vw;
+    height: auto;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero {
+    min-height: 590px;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: center;
+    gap: 44px;
+    padding: 68px 0 54px;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 12px;
+    border: 1px solid rgba(190, 190, 235, 0.17);
+    border-radius: 999px;
+    background: rgba(37, 42, 91, 0.32);
+    color: #c9c8e4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.status-dot,
+.visual-indicator {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #a7c9a5;
+    box-shadow: 0 0 12px rgba(167, 201, 165, 0.65);
+}
+
+h1 {
+    margin: 25px 0 8px;
+    font-size: clamp(3.1rem, 6.2vw, 5.5rem);
+    line-height: 1.04;
+    letter-spacing: -5px;
+    font-weight: 750;
+}
+
+.title-dot {
+    color: #777fc1;
+}
+
+.subtitle {
+    margin: 17px 0 0;
+    color: #d5d0e4;
+    font-family: "Google Sans", sans-serif;
+    font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+    letter-spacing: -0.5px;
+}
+
+.description {
+    max-width: 470px;
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-family: "Google Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    margin-top: 34px;
+}
+
+.btn-download, .btn-usage {
+    width: min(100%, 340px);
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 17px;
+    border: 1px solid rgba(194, 199, 255, 0.25);
+    border-radius: 13px;
+    background: linear-gradient(135deg, #30366f, var(--blue) 72%);
+    box-shadow: 0 12px 35px rgba(5, 4, 20, 0.3);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-download:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #3b4386, var(--blue-hover));
+    box-shadow: 0 17px 38px rgba(5, 4, 20, 0.4);
+}
+
+.btn-download:focus-visible,
+a:focus-visible {
+    outline: 2px solid #b7b9ee;
+    outline-offset: 4px;
+}
+
+.download-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(8, 6, 21, 0.24);
+}
+
+.download-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.button-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.button-copy strong {
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.button-copy small {
+    color: #c2c1d8;
+    font-family: "Google Sans", sans-serif;
+    font-size: 12px;
+}
+
+.button-arrow {
+    padding: 0 4px;
+    font-size: 22px;
+}
+
+.github-note {
+    margin-top: 22px;
+    color: #9692aa;
+    font-family: "Google Sans", sans-serif;
+    font-size: 13px;
+}
+
+.github-note a {
+    color: #d9d6eb;
+    text-decoration: underline;
+    text-decoration-color: rgba(217, 214, 235, 0.4);
+    text-underline-offset: 4px;
+    transition: color 180ms ease;
+}
+
+/* Ilustração feita em CSS: não depende de imagens externas. */
+.visual {
+    min-height: 390px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    cursor: default;
+}
+
+.visual-glow {
+    position: absolute;
+    z-index: -2;
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    background: rgba(66, 67, 143, 0.22);
+    filter: blur(65px);
+}
+
+.orbit {
+    position: absolute;
+    width: 390px;
+    height: 220px;
+    border: 1px solid rgba(173, 174, 226, 0.13);
+    border-radius: 50%;
+    transform: rotate(-28deg);
+}
+
+.orbit-two {
+    width: 340px;
+    height: 280px;
+    transform: rotate(48deg);
+    border-color: rgba(173, 174, 226, 0.09);
+}
+
+.visual-card {
+    width: min(100%, 350px);
+    min-height: 260px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border: 1px solid rgba(205, 204, 239, 0.2);
+    border-radius: 19px;
+    background: linear-gradient(145deg, rgba(39, 37, 77, 0.96), rgba(13, 11, 34, 0.97));
+    box-shadow: 0 28px 75px rgba(0, 0, 0, 0.4), inset 0 1px rgba(255, 255, 255, 0.05);
+    transform: rotate(3deg);
+}
+
+.visual-card-top {
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 17px;
+    border-bottom: 1px solid rgba(205, 204, 239, 0.1);
+}
+
+.window-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.window-dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6b6882;
+}
+
+.window-dots i:first-child {
+    background: #8a7890;
+}
+
+.window-label {
+    color: #8f8ba9;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.visual-center {
+    height: 165px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.core-ring {
+    position: absolute;
+    border: 1px solid rgba(151, 157, 225, 0.3);
+    border-radius: 50%;
+}
+
+.ring-outer {
+    width: 112px;
+    height: 112px;
+    box-shadow: 0 0 35px rgba(101, 108, 190, 0.12);
+}
+
+.ring-inner {
+    width: 82px;
+    height: 82px;
+    border-color: rgba(190, 192, 242, 0.42);
+}
+
+.core {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(222, 222, 255, 0.35);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #414a91, #252044);
+    box-shadow: 0 0 32px rgba(93, 102, 188, 0.28);
+    font-size: 29px;
+    font-weight: 750;
+}
+
+.visual-footer {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 17px;
+    border-top: 1px solid rgba(205, 204, 239, 0.1);
+    color: #aaa6bd;
+    font-family: "Google Sans", sans-serif;
+    font-size: 11px;
+}
+
+.visual-version {
+    margin-left: auto;
+    color: #77738d;
+    font-size: 10px;
+}
+
+.float-tag {
+    position: absolute;
+    z-index: 2;
+    padding: 10px 13px;
+    border: 1px solid rgba(205, 204, 239, 0.18);
+    border-radius: 9px;
+    background: rgba(20, 18, 48, 0.9);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    color: #c9c6df;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.float-tag span {
+    margin-left: 6px;
+    color: #9ca5d8;
+}
+
+.tag-top {
+    top: 48px;
+    right: 4px;
+}
+
+.tag-bottom {
+    bottom: 47px;
+    left: 0;
+}
+
+.bottom-strip {
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 25px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: rgba(11, 9, 29, 0.36);
+}
+
+.strip-item {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+}
+
+.strip-symbol {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(193, 193, 231, 0.14);
+    border-radius: 10px;
+    background: rgba(37, 42, 91, 0.42);
+    color: #c4c6e9;
+    font-size: 18px;
+}
+
+.strip-item > span:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.strip-item strong {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.strip-item small {
+    color: #8e8aa3;
+    font-family: "Google Sans", sans-serif;
+    font-size: 11px;
+}
+
+.strip-divider {
+    width: 1px;
+    height: 38px;
+    flex: 0 0 auto;
+    background: var(--border);
+}
+
+.strip-link {
+    transition: opacity 180ms ease;
+}
+
+.strip-link:hover {
+    opacity: 0.75;
+}
+
+.external-arrow {
+    align-self: flex-start;
+    color: #aaa6bd;
+    font-size: 13px;
+}
+
+.usages {
+    text-align: center;
+
+    margin: 10vh 0 0 0;
+}
+
+.usages-title {
+    font-size: clamp(4rem, 5vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -5px;
+    font-weight: 750;
+}
+
+.btn-usage {
+    margin: 5vh auto;
+}
+
+.usage-link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.usage-link strong {
+    font-size: 25px;
+    font-weight: 650;
+}
+
+.usage-arrow {
+    padding: 0 4px;
+    font-size: 30px;
+}
+
+.footer {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #77738d;
+    font-family: "Google Sans", sans-serif;
+    font-size: 11px;
+    border-top: #9ca5d8 solid 1px;
+}
+
+
+.usages-file {
+    margin: 2vh 5vw;
+}
+
+.usages-title2 {
+    font-size: clamp(2.5rem, 3.2vw, 2.7rem);
+    line-height: 1.04;
+    letter-spacing: 1px;
+    font-weight: 600;
+    border-bottom: #9ca5d8 solid 1px;
+}
+
+.usage-footer {
+    margin: 2vh 5vw;
+}
+
+.usage-footer span {
+    margin: 0;
+    display: block;
+}
+
+.command-list {
+    font-size: 1.5rem;
+    color: var(--text);
+}
+
+li {
+    margin-bottom: 13px;
+}
+
+li strong {
+    color: antiquewhite;
+}
+
+li em {
+    text-decoration: underline;
+}
+
+li a {
+    cursor: pointer;
+}
+
+@media (max-width: 850px) {
+    .page-shell {
+        width: min(100% - 44px, 680px);
+    }
+
+    .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 76px 0 42px;
+    }
+
+    .hero-copy {
+        text-align: center;
+    }
+
+    .description {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero-actions {
+        display: flex;
+        justify-content: center;
+    }
+
+    .github-note {
+        margin-top: 19px;
+    }
+
+    .visual {
+        min-height: 330px;
+    }
+
+    .bottom-strip {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px 26px;
+    }
+
+    .strip-divider {
+        display: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .page-shell {
+        width: calc(100% - 36px);
+    }
+
+    .topbar {
+        min-height: 72px;
+    }
+
+    .brand {
+        font-size: 13px;
+    }
+
+    .github-top {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding-top: 60px;
+    }
+
+    h1 {
+        margin-top: 22px;
+        font-size: clamp(2.65rem, 12vw, 3.5rem);
+        letter-spacing: -2.8px;
+    }
+
+    .subtitle {
+        font-size: 1.25rem;
+    }
+
+    .description {
+        max-width: 340px;
+        font-size: 14px;
+    }
+
+    .btn-download {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .visual {
+        min-height: 290px;
+    }
+
+    .visual-card {
+        width: min(88%, 330px);
+    }
+
+    .orbit {
+        width: 290px;
+        height: 175px;
+    }
+
+    .orbit-two {
+        width: 270px;
+        height: 220px;
+    }
+
+    .tag-top {
+        right: -2px;
+        top: 32px;
+    }
+
+    .tag-bottom {
+        left: -2px;
+        bottom: 28px;
+    }
+
+    .bottom-strip {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .footer {
+        min-height: 70px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        padding: 12px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
